@@ -1,0 +1,23 @@
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+}
+def mc = findProperty('mc') ?: '1.21.11'
+def fapi = mc == '1.21.4' ? '0.119.4+1.21.4' : '0.141.3+1.21.11'
+version = "1.0.0+${mc}"
+base { archivesName = 'newyear' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.18.1'
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fapi}"
+}
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mc', mc
+    filesMatching('fabric.mod.json') { expand 'version': project.version, 'mc': mc }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "newyear",
+  "version": "${version}",
+  "name": "New Year Atmosphere",
+  "description": "Snow, snowmen, a Christmas tree and fireworks",
+  "environment": "*",
+  "entrypoints": { "main": ["ny.NewYear"], "client": ["ny.NewYearClient"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "${mc}", "java": ">=21", "fabric-api": "*" }
+}
